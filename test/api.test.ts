@@ -72,6 +72,12 @@ test('answers reach the customer; internal notes and drafts never do', async () 
 test('what a customer sends is checked, and a national ID is dropped', async () => {
   const put = (b: object) => sara.go('PUT', '/api/db/leads/' + saraId, b);
   assert.equal((await put({ n: 'x' })).statusCode, 400);
+  const land = { p: [[0, 0], [15.5, 0], [15.5, 20], [0, 20]], s: 2, g: 1, nx: 0, nz: .5 }, tri = lead('Sara', { land });
+  (tri.saves[0]!.b as object[]).push({ id: 2, t: 'livt', x: 4, z: 2, r: 0, l: 0, k: 3 });
+  assert.equal((await put(tri)).statusCode, 200);
+  const kept = (await sara.go('GET', '/api/db/leads/' + saraId)).json().doc.data;
+  assert.deepEqual(kept.land, land); assert.equal(kept.saves[0].b[1].k, 3);
+  assert.equal((await put(lead('Sara', { land: { ...land, p: [[0, 0], [1, 1]] } }))).statusCode, 400);
   assert.equal((await put(lead('x'.repeat(200)))).statusCode, 400);
   assert.equal((await put(lead('Sara', { adr: 'x'.repeat(300_000) }))).statusCode, 413);
   assert.equal((await put(lead('Sara', { nid: '0012345678', sample: true }))).statusCode, 200);
