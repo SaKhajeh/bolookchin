@@ -72,4 +72,5 @@ npm run dev
 - Back up both the database and the uploads: `docker compose exec db pg_dump -U blockhouse blockhouse > backup.sql`, plus the `uploads` volume.
 - Run one copy of the server. Live updates travel inside a single process.
 - Customers are recognised by a cookie in their browser. Until phone sign-in is added, another device or cleared cookies means a new customer.
-- Prices and schedules are sample figures. Replace them in the panel, and check your rights to each photo (sources are in the site's gallery and footer).
+- Prices and schedules are sample figures. Replace them in the panel, and check your rights to each photo (sources are in the gallery and `web/credits.html`).
+- Keep the link to `web/credits.html` in the realistic view: the furniture models' licence (CC BY 4.0) requires the credit.
