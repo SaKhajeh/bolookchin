@@ -24,6 +24,10 @@ docker compose exec app node dist/cli.js seed                    # starting blog
 Open <http://localhost:3000>. The admin panel is at `/login`.
 Add `--samples` to `seed` for four made-up customers; the panel has a button that removes them.
 
+## Online demo
+
+Each push to `main` that changes `web/` publishes it at <https://sakhajeh.github.io/bolookchin>. GitHub Pages has no server or database, so visitors' details stay in their own browser and the admin panel does not work there. Turn it on once in **Settings > Pages > Source: GitHub Actions**.
+
 ## Run without Docker
 
 Needs Node.js 22+ and PostgreSQL. Create a database, put its address in `.env` as `DATABASE_URL`, then:

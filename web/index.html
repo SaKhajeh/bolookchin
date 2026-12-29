@@ -632,7 +632,7 @@ const apply=()=>{const l=lists(),vis=k=>l[k].filter(r=>!r.hide),c=k=>RC['cfg.'+k
 const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
 const redraw=()=>{tr();home();if(!$('#app').hidden)ui();if(!$('#me').hidden&&!ce&&!typing())me();AD?.fresh()};
 let AD=null;const admin=async()=>{const h=$('#adm');if(AD)return AD.show();if(!cloudDone){h.innerHTML='<p class="w" style="padding-block:60px">در حال بررسی دسترسی…</p>';await cloudP}
- if(!EDIT||!DB){h.innerHTML='<div class="w" style="padding-block:60px;display:grid;gap:16px;justify-items:start"><h1 style="font-size:30px">این بخش برای مدیران سایت است</h1><p>برای دیدن پنل با حساب مدیر وارد شوید.</p><a class="b go" href="/login">ورود مدیر</a><a class="b" href="#top">بازگشت به سایت</a></div>';return}
+ if(!EDIT||!DB){h.innerHTML='<div class="w" style="padding-block:60px;display:grid;gap:16px;justify-items:start"><h1 style="font-size:30px">این بخش برای مدیران سایت است</h1><p>برای دیدن پنل با حساب مدیر وارد شوید.</p><a class="b go" href="login">ورود مدیر</a><a class="b" href="#top">بازگشت به سایت</a></div>';return}
  if(!window.AdminPanel)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='admin.js';s.onload=ok;s.onerror=no;document.head.append(s)});
  if(!AD)AD=window.AdminPanel({host:h,db:DB,$,esc,im,L,N,S:()=>S,R,CLAD,MAT,SET,UN,CS,CT,HOW,iso,mk,svg,sheet,plan,stats,bill,deal,day,sl,dk,kd,m2,area,pic,mAll,lists,num,stage,toast,shade,norm,cells,
   rec:()=>RC,set:r=>{RC=r;apply();redraw()},cfg:()=>({IN,DK,TM,MT,DL,CO,HID,TX,IMG,BUSY,dflt:dflt()}),B0,

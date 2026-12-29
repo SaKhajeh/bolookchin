@@ -13,15 +13,15 @@ button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:10px;
 <form><h1>ورود مدیر</h1>
 <label>ایمیل<input name="email" type="email" dir="ltr" autocomplete="username" required></label>
 <label>رمز عبور<input name="password" type="password" dir="ltr" autocomplete="current-password" required></label>
-<p role="alert" hidden></p><button>ورود</button><a href="/">بازگشت به سایت</a></form>
+<p role="alert" hidden></p><button>ورود</button><a href="./">بازگشت به سایت</a></form>
 <script>
 const f = document.querySelector('form'), p = f.querySelector('p'), b = f.querySelector('button');
 f.onsubmit = async e => {
   e.preventDefault(); b.disabled = true; p.hidden = true;
   let s = 0;
   try { s = (await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'block-house' }, body: JSON.stringify({ email: f.email.value, password: f.password.value }) })).status; } catch {}
-  if (s === 200) return location.replace('/#admin');
-  p.textContent = s === 401 ? 'ایمیل یا رمز عبور درست نیست.' : s === 429 ? 'تلاش‌ها زیاد بود. ده دقیقه دیگر دوباره امتحان کنید.' : 'سرور پاسخ نداد. دوباره امتحان کنید.';
+  if (s === 200) return location.replace('./#admin');
+  p.textContent = s === 401 ? 'ایمیل یا رمز عبور درست نیست.' : s === 404 || s === 405 ? 'این نسخه نمایشی است و پنل مدیریت در آن فعال نیست.' : s === 429 ? 'تلاش‌ها زیاد بود. ده دقیقه دیگر دوباره امتحان کنید.' : 'سرور پاسخ نداد. دوباره امتحان کنید.';
   p.hidden = false; b.disabled = false;
 };
 </script></body></html>
