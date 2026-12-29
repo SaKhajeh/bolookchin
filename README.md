@@ -1,0 +1,71 @@
+# Block House (خانه بلوکی)
+
+A modular-home website: block builder, prices, pre-contracts, meetings, realistic walk-through, and an admin panel.
+
+| Part | Technology |
+|---|---|
+| Server | TypeScript, Node.js 22, Fastify, zod |
+| Database | PostgreSQL 16 |
+| Website | HTML, CSS and JavaScript, three.js for 3D (no build step) |
+| Running it | Docker Compose |
+
+Every library, font and picture is served from this project. The site calls no other server.
+
+## Run with Docker
+
+```sh
+git clone https://github.com/SaKhajeh/bolookchin.git && cd bolookchin
+cp .env.example .env            # then change POSTGRES_PASSWORD; use letters and digits only
+docker compose up -d --build
+docker compose exec app node dist/cli.js admin you@example.com   # asks for a password
+docker compose exec app node dist/cli.js seed                    # starting blog posts and schedule
+```
+
+Open <http://localhost:3000>. The admin panel is at `/login`.
+Add `--samples` to `seed` for four made-up customers; the panel has a button that removes them.
+
+## Run without Docker
+
+Needs Node.js 22+ and PostgreSQL. Create a database, put its address in `.env` as `DATABASE_URL`, then:
+
+```sh
+npm install
+npm run admin -- you@example.com
+npm run seed
+npm run dev
+```
+
+## Tests
+
+`TEST_DATABASE_URL=postgres://… npm test`. Use a database kept only for tests: **its tables are emptied**.
+
+## Where things are
+
+- `src/rules.ts`: who may read and change what, and what a customer may send. Start here.
+- `src/app.ts`: all addresses of the server. `src/auth.ts`: sign-in and visitor cookies.
+- `migrations/`: database changes, run in name order at start. Add a new file; never edit an old one.
+- `web/index.html`, `web/real.js`, `web/admin.js`: the site, the walk-through and the panel.
+- `web/platform.js`: connects those pages to this server.
+
+## How the realistic view stays quick
+
+- `web/rv/` has the full files, `web/rv/s/` half-size ones for phones and weak devices. `DEV` at the top of `web/real.js` decides which are used.
+- Only the furniture in the customer's design is loaded, nearest first. With three or more blocks placed, the files are fetched in the background while the customer is still arranging (not on data-saver or slow mobile connections).
+- Furniture is `.glb` with meshopt-packed geometry and WebP pictures. For a new model, save both sizes and add its size to `BOX` in `web/real.js`.
+- `/rv`, `/img` and other pictures are cached by browsers for 7 days. Give a changed file a new name.
+
+| Data | Contents | Read by | Changed by |
+|---|---|---|---|
+| `cms` | site content, prices, blocks | everyone | admins |
+| `draft` | unpublished articles | admins | admins |
+| `leads` | a customer's details, designs, requests | that customer, admins | that customer, admins |
+| `desk` | the company's answers | that customer, admins | admins |
+| `crm` | internal notes | admins | admins |
+
+## Before going live
+
+- Put the server behind HTTPS (Caddy or nginx), set `SECURE_COOKIES=true` and `TRUST_PROXY=true`, and do not expose port 3000 to the internet.
+- Back up both the database and the uploads: `docker compose exec db pg_dump -U blockhouse blockhouse > backup.sql`, plus the `uploads` volume.
+- Run one copy of the server. Live updates travel inside a single process.
+- Customers are recognised by a cookie in their browser. Until phone sign-in is added, another device or cleared cookies means a new customer.
+- Prices and schedules are sample figures. Replace them in the panel, and check your rights to each photo (sources are in the site's gallery and footer).

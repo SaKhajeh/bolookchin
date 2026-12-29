@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>ورود مدیر | خانه بلوکی</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/font/vazirmatn.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a16);--ink:light-dark(#13201b,#eef3ef);--line:light-dark(#7d8a83,#5f756b);--go:#cf4118;--bad:light-dark(#a8200d,#ff9a86)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;padding:24px;background:var(--bg);color:var(--ink);font:17px/1.8 Vazirmatn,Tahoma,sans-serif}
+form{width:min(360px,calc(100vw - 48px));display:grid;gap:16px}h1{font-size:28px;margin:0;line-height:1.4}label{display:grid;gap:4px}
+input{font:inherit;width:100%;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit}
+button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:10px;background:var(--go);color:#fff;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}p{margin:0;color:var(--bad)}a{color:inherit}
+</style></head><body>
+<form><h1>ورود مدیر</h1>
+<label>ایمیل<input name="email" type="email" dir="ltr" autocomplete="username" required></label>
+<label>رمز عبور<input name="password" type="password" dir="ltr" autocomplete="current-password" required></label>
+<p role="alert" hidden></p><button>ورود</button><a href="/">بازگشت به سایت</a></form>
+<script>
+const f = document.querySelector('form'), p = f.querySelector('p'), b = f.querySelector('button');
+f.onsubmit = async e => {
+  e.preventDefault(); b.disabled = true; p.hidden = true;
+  let s = 0;
+  try { s = (await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'block-house' }, body: JSON.stringify({ email: f.email.value, password: f.password.value }) })).status; } catch {}
+  if (s === 200) return location.replace('/#admin');
+  p.textContent = s === 401 ? 'ایمیل یا رمز عبور درست نیست.' : s === 429 ? 'تلاش‌ها زیاد بود. ده دقیقه دیگر دوباره امتحان کنید.' : 'سرور پاسخ نداد. دوباره امتحان کنید.';
+  p.hidden = false; b.disabled = false;
+};
+</script></body></html>

@@ -1,0 +1,83 @@
+{
+ "cms": {
+  "cfg.time": {
+   "base": 8,
+   "per": 0.9,
+   "fl": 0,
+   "cap": 3,
+   "st": [
+    {
+     "t": [
+      "نقشه اجرایی",
+      "Working drawings"
+     ],
+     "p": 15
+    },
+    {
+     "t": [
+      "تولید بلوک",
+      "Block production"
+     ],
+     "p": 50
+    },
+    {
+     "t": [
+      "حمل",
+      "Transport"
+     ],
+     "p": 5
+    },
+    {
+     "t": [
+      "نصب",
+      "Installation"
+     ],
+     "p": 20
+    },
+    {
+     "t": [
+      "تحویل",
+      "Handover"
+     ],
+     "p": 10
+    }
+   ]
+  },
+  "post.first": {
+   "im": "img/crane.jpg",
+   "t": [
+    "پیش از خرید زمین، راه جرثقیل را ببینید",
+    "Check the crane’s way in before you buy land"
+   ],
+   "ex": [
+    "سه چیزی که نصب خانه مدولار را آسان یا سخت می‌کند.",
+    "Three things that make installing a modular home easy or hard."
+   ],
+   "body": [
+    "خانه مدولار با کامیون می‌رسد و با جرثقیل نصب می‌شود. پس زمین خوب فقط زمین خوش‌منظره نیست؛ باید بشود بلوک را تا کنار فونداسیون رساند.\n\n## راه\n\nعرض راه، پیچ‌های تند، پل‌ها و کابل‌های برق مسیر را از کارخانه تا زمین نگاه کنید. بلوک‌های این سایت سه متر عرض دارند.\n\n## جای ایستادن جرثقیل\n\nکنار فونداسیون باید سطحی صاف و محکم برای جرثقیل و کامیون بماند. درخت و دیوار نزدیک، شعاع کار را کم می‌کند.\n\n## فونداسیون آماده\n\nفونداسیون هم‌زمان با ساخت بلوک‌ها در کارخانه آماده می‌شود. اگر دیر برسد، بلوک‌ها منتظر می‌مانند.\n\n- از مسیر عکس و فیلم بگیرید.\n- محل کابل‌های برق را یادداشت کنید.\n- همه را در جلسه اول با کارشناس مرور کنید.",
+    "A modular home arrives by truck and is set down by crane, so a good plot is one the blocks can reach.\n\n## The road\n\nLook at the width, tight bends, bridges and power lines between the factory and the land. The blocks on this site are three metres wide.\n\n## Room for the crane\n\nLeave firm, level ground beside the foundation for the crane and truck. Nearby trees and walls shorten its reach.\n\n## A foundation that is ready\n\nThe foundation is prepared while the blocks are built. If it is late, the blocks have to wait.\n\n- Take photos and video of the route.\n- Note where power lines cross it.\n- Go through them with the expert in your first meeting."
+   ],
+   "at": 1797942016890,
+   "pub": true
+  }
+ },
+ "draft": {
+  "post.second": {
+   "im": "img/live.jpg",
+   "t": [
+    "پیش‌نویس نمونه: چیدمان نشیمن و آشپزخانه باز",
+    ""
+   ],
+   "ex": [
+    "این نوشته منتشر نشده و فقط مدیران آن را می‌بینند.",
+    ""
+   ],
+   "body": [
+    "وقتی بلوک نشیمن کنار بلوک آشپزخانه باشد، دیوار بینشان برداشته می‌شود.",
+    ""
+   ],
+   "at": 1797942016890,
+   "pub": false
+  }
+ }
+}
