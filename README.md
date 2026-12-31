@@ -56,6 +56,7 @@ npm run dev
 - Positions are in steps of 1.5 m. A block is `{id, t, x, z, r, l, q}`; `q` is its size: `a` 3 × 6, `h` 3 × 3, `n` 1.5 × 6 m. `CAP` in `web/index.html` limits a floor to 14 standard blocks, `MX` a house to 3 floors.
 - `x` holds the customer's own choices: `p` open parking level, `g` pitched roof (`OV` 0.8 m eaves, `PITCH`), `s` show the pillars between blocks (otherwise the facade covers them), `d` main door, `w` windows.
 - `analyse()` turns blocks and `x` into walls and openings; the sketch, the Studio and the realistic view all draw from it.
+- Who sees which design: after sign-up it is kept in the browser (and on the server when there is one). A visitor's design lives in the open tab only. Signing out puts the account's designs away (`block-house-acc`) until the same mobile number is typed again. There is no SMS check yet.
 - `u: 2` marks this format. Older designs (3 m grid) are converted when they are read.
 
 ## Ready homes and their pictures
