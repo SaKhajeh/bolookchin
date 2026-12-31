@@ -58,6 +58,10 @@ npm run dev
 - `analyse()` turns blocks and `x` into walls and openings; the sketch, the Studio and the realistic view all draw from it.
 - `u: 2` marks this format. Older designs (3 m grid) are converted when they are read.
 
+## Ready homes and their pictures
+
+`HOMES` in `web/index.html` holds 32 ready homes, 8 for each number of bedrooms. The questions (first visit, and every new design) choose from them. Each home has a picture in `web/img/h` for every mix of parking level, roof and surroundings. The pictures are made with the site's own realistic view: run `python3 tools/home-pictures.py --force` after changing `HOMES` or the look of `web/real.js`. A missing picture is replaced by the block drawing.
+
 ## How the realistic view stays quick
 
 - `web/rv/` has the full files, `web/rv/s/` half-size ones for phones and weak devices. `DEV` at the top of `web/real.js` decides which are used.
