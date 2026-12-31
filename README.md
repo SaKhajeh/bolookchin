@@ -54,7 +54,7 @@ npm run dev
 ## How a design is stored
 
 - Positions are in steps of 1.5 m. A block is `{id, t, x, z, r, l, q}`; `q` is its size: `a` 3 × 6, `h` 3 × 3, `n` 1.5 × 6 m. `CAP` in `web/index.html` limits a floor to 14 standard blocks, `MX` a house to 3 floors.
-- `x` holds the customer's own choices: `p` open parking level, `g` pitched roof (`OV` 0.8 m eaves, `PITCH`), `d` main door, `w` windows.
+- `x` holds the customer's own choices: `p` open parking level, `g` pitched roof (`OV` 0.8 m eaves, `PITCH`), `s` show the pillars between blocks (otherwise the facade covers them), `d` main door, `w` windows.
 - `analyse()` turns blocks and `x` into walls and openings; the sketch, the Studio and the realistic view all draw from it.
 - `u: 2` marks this format. Older designs (3 m grid) are converted when they are read.
 
