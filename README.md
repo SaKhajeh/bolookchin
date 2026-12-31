@@ -61,7 +61,7 @@ npm run dev
 
 ## Ready homes and their pictures
 
-`HOMES` in `web/index.html` holds 32 ready homes, 8 for each number of bedrooms. The questions (first visit, and every new design) choose from them. Each home has a picture in `web/img/h` for every mix of parking level, roof and surroundings. The pictures are made with the site's own realistic view: run `python3 tools/home-pictures.py --force` after changing `HOMES` or the look of `web/real.js`. A missing picture is replaced by the block drawing.
+`HOMES` in `web/index.html` holds 63 ready homes, about 16 for each number of bedrooms. The questions (first visit, and every new design) choose from them. Each home has a picture in `web/img/h` for every mix of parking level, roof and surroundings. The pictures are made with the site's own realistic view: run `python3 tools/home-pictures.py --force` after changing `HOMES` or the look of `web/real.js`. A missing picture is replaced by the block drawing.
 
 ## How the realistic view stays quick
 
